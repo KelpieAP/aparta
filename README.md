@@ -2,7 +2,7 @@
 
 Agenda y anticipos automáticos anti-plantón con **CoDi®** vía **pey** para barberías, estudios de belleza y canchas deportivas en México.
 
-*Demo en vivo: https://aparta.onrender.com · Video (máx. 3 min): `[URL-DEL-VIDEO-AQUI]`*
+*Demo en vivo: https://aparta.onrender.com · Video (máx. 3 min): https://youtu.be/R5DJz6zPb8g*
 
 > **Por qué nace:** Los negocios por cita pierden hasta 30% de sus espacios por cancelaciones de último minuto (*no-shows*), y revisar capturas de transferencia por WhatsApp es lento y fácil de falsificar. Aparta bloquea el horario por 5 minutos y confirma la cita solo cuando entra el anticipo bancario por CoDi®.
 
