@@ -612,7 +612,17 @@ export default function App() {
         ) : (
           <>
             {/* 2-COLUMN WORKSPACE: LEFT (Service + Live Schedule) | RIGHT (Sticky Checkout / Pass) */}
-            <div className="grid items-start gap-6 lg:grid-cols-12">
+                    {/* Quick-start 3-step bar */}
+        <div className=" flex flex-wrap items-center justify-center gap-2 rounded-2xl border border-black/10 bg-white/90 px-4 py-2.5 text-xs font-medium text-neutral-700 shadow-2xs">
+          <span className="font-bold text-neutral-900">Cómo probar en 3 pasos:</span>
+          <span className="rounded-full bg-neutral-100 px-3 py-1">1. Elige servicio y horario libre</span>
+          <span className="text-neutral-400">→</span>
+          <span className="rounded-full bg-emerald-50 px-3 py-1 font-semibold text-emerald-800">2. Paga anticipo CoDi® ($0.01 Demo)</span>
+          <span className="text-neutral-400">→</span>
+          <span className="rounded-full bg-neutral-100 px-3 py-1">3. Cita confirmada en vivo</span>
+        </div>
+
+        <div className="grid items-start gap-6 lg:grid-cols-12">
               {/* LEFT COLUMN: 7 cols */}
               <div className="space-y-6 lg:col-span-7">
                 {/* Step 1: Business Strip + Service Selector */}
