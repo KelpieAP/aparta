@@ -107,4 +107,4 @@ Todo el sistema de agenda, bloqueo temporal de horarios e integración con el AP
 
 ## Autoría
 
-Proyecto desarrollado para el **Hackatón México 2026** — creado por **Kelpie Alcalá** con asistencia de **Antigravity**.
+Proyecto desarrollado para el **Hackatón México 2026** — creado por **Kelpie Alcalá**.

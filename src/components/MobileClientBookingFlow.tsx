@@ -565,8 +565,7 @@ export function MobileClientBookingFlow({
           </button>
           <p className="text-[11px] leading-relaxed text-slate-500">
             Proyecto desarrollado para el <strong>Hackatón México 2026</strong> · Creado por{' '}
-            <strong className="text-slate-800">Kelpie Alcalá</strong> con asistencia de{' '}
-            <strong className="text-slate-800">Antigravity</strong>.
+            <strong className="text-slate-800">Kelpie Alcalá</strong>.
             <br />
             <strong>Aparta</strong> integra pagos CoDi® mediante el API de pey. No es un producto
             oficial de pey ni de Banco de México.{' '}
