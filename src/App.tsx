@@ -25,7 +25,6 @@ import { ClientMobilePreview } from './components/ClientMobilePreview';
 import { LegalModal } from './components/LegalModals';
 import { MobileClientBookingFlow } from './components/MobileClientBookingFlow';
 import { ProjectStorySection } from './components/ProjectStorySection';
-import { LiveEngineShowcase } from './components/LiveEngineShowcase';
 import { CompactMenu } from './components/CompactMenu';
 import { RevealSection } from './components/RevealSection';
 import { ReceiptModal } from './components/ReceiptModal';
@@ -362,7 +361,7 @@ export default function App() {
     return (
       <>
         {toast && (
-          <div className="fixed top-4 right-4 z-50 max-w-sm rounded-2xl border border-[#F3DCE4] bg-white px-4 py-3 text-xs font-semibold shadow-lg">
+          <div className="fixed bottom-5 right-5 z-[80] pointer-events-auto max-w-sm rounded-2xl border border-[#F3DCE4] bg-white px-4 py-3 text-xs font-semibold shadow-lg">
             <div className="flex items-center gap-2">
               <span className={`h-2 w-2 rounded-full ${toast.type === 'ok' ? 'bg-emerald-600' : 'bg-amber-600'}`} />
               <span>{toast.text}</span>
@@ -411,7 +410,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#FFF8F5] text-[#2D1E22]">
       {toast && (
-        <div className="fixed top-4 right-4 z-50 max-w-sm rounded-2xl border border-[#F3DCE4] bg-white px-4 py-3 text-xs font-semibold shadow-lg">
+        <div className="fixed bottom-5 right-5 z-[80] pointer-events-auto max-w-sm rounded-2xl border border-[#F3DCE4] bg-white px-4 py-3 text-xs font-semibold shadow-lg">
           <div className="flex items-center gap-2">
             <span className={`h-2 w-2 rounded-full ${toast.type === 'ok' ? 'bg-emerald-600' : 'bg-amber-600'}`} />
             <span>{toast.text}</span>
@@ -430,9 +429,6 @@ export default function App() {
           <div className="flex items-center gap-5 text-sm font-semibold text-[#6E4F58]">
             <a href="#agenda-studio" className="hidden hover:text-[#2D1E22] sm:inline">
               Agenda hoy
-            </a>
-            <a href="#motor-codi" className="hidden hover:text-[#2D1E22] sm:inline">
-              Antiausentismo
             </a>
             <CompactMenu
               isDemoPesoMode={isDemoPesoMode}
@@ -492,7 +488,7 @@ export default function App() {
             <RevealSection>
               <div className="grid items-start gap-8 lg:grid-cols-12">
                 {/* Left 7 Cols: Studio Calendar & Service Cards */}
-                <div className="space-y-6 lg:col-span-7">
+                <div className="min-w-0 space-y-6 lg:col-span-7">
                   <div className="rounded-[28px] border border-[#F3DCE4] bg-white p-7 shadow-sm">
                     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#F8EAEF] pb-4">
                       <div>
@@ -647,7 +643,7 @@ export default function App() {
                 </div>
 
                 {/* Right 5 Cols: Floating Mobile Client Confirmation Card */}
-                <aside className="lg:sticky lg:top-24 lg:col-span-5">
+                <aside className="min-w-0 lg:sticky lg:top-24 lg:col-span-5">
                   {isConfirmed && activeBooking ? (
                     <div className="overflow-hidden rounded-[32px] border border-emerald-200 bg-white shadow-xl">
                       <div className="bg-gradient-to-br from-[#BE185D] to-[#831843] p-6 text-center text-white">
@@ -816,10 +812,15 @@ export default function App() {
                           <span>Servicio</span>
                           <strong>{selectedService?.name || 'Selecciona'}</strong>
                         </div>
-                        <div className="mt-2 flex justify-between font-bold text-[#BE185D]">
+                        <div className="mt-2 flex items-center justify-between font-bold text-[#BE185D]">
                           <span>Anticipo hoy</span>
-                          <span>
-                            ${selectedService ? (isDemoPesoMode ? 0.01 : selectedService.depositMxn).toFixed(2) : '0.00'} MXN
+                          <span className="flex items-center gap-1.5">
+                            <span>${selectedService ? selectedService.depositMxn.toFixed(2) : '0.00'} MXN</span>
+                            {isDemoPesoMode && (
+                              <span className="rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-bold text-amber-800">
+                                Demo $0.01
+                              </span>
+                            )}
                           </span>
                         </div>
                       </div>
@@ -848,10 +849,6 @@ export default function App() {
                 clientName={clientName}
                 isDemoPesoMode={isDemoPesoMode}
               />
-            </RevealSection>
-
-            <RevealSection delayMs={90}>
-              <LiveEngineShowcase />
             </RevealSection>
 
             <RevealSection delayMs={120}>
@@ -913,11 +910,17 @@ export default function App() {
             { label: 'Cliente', value: activeBooking.clientName, bold: true },
             { label: 'Servicio', value: activeBooking.serviceName },
             { label: 'Horario', value: `${activeBooking.timeLabel} hrs (${agenda.dateLabel})` },
+            { label: 'Precio total del servicio', value: `$${activeBooking.fullPriceMxn.toFixed(2)} MXN` },
             { label: 'Resta en sucursal', value: `$${Math.max(0, activeBooking.fullPriceMxn - activeBooking.depositMxn).toFixed(2)} MXN` },
             { label: 'Comisión bancaria', value: '$0.00 MXN' },
           ]}
-          totalLabel="Anticipo pagado con CoDi®"
-          totalValue={`$${activeBooking.chargedAmountMxn.toFixed(2)} MXN`}
+          totalLabel="Anticipo liquidado con CoDi®"
+          totalValue={`$${activeBooking.depositMxn.toFixed(2)} MXN`}
+          demoNote={
+            activeBooking.chargedAmountMxn === 0.01
+              ? 'Modo Demo Jurado: cobro real enviado a Banxico CoDi® por $0.01 MXN'
+              : undefined
+          }
           qrDataUrl={activeBooking.passQrDataUrl}
           qrCaption="Presenta este QR al llegar a tu cita"
         />

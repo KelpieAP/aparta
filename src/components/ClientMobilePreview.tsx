@@ -18,7 +18,7 @@ export function ClientMobilePreview({
 }: ClientMobilePreviewProps) {
   const displayService = activeBooking?.serviceName || selectedService?.name || agenda.services[0]?.name || 'Servicio';
   const displayClient = activeBooking?.clientName || clientName.trim() || 'Tu cliente';
-  const displayTime = activeBooking?.timeLabel || '13:00';
+  const displayTime = activeBooking?.timeLabel || agenda.slots[0]?.timeLabel || '12:00';
   const realDeposit = activeBooking?.depositMxn ?? selectedService?.depositMxn ?? 100;
   const displayAmount = activeBooking
     ? activeBooking.chargedAmountMxn
@@ -69,7 +69,11 @@ export function ClientMobilePreview({
             ) : status === 'HOLD' ? (
               <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 font-semibold text-amber-900">
                 <Clock className="h-3 w-3" />
-                {activeBooking?.peyMethod ? 'Esperando huella' : 'Listo para cobrar'}
+                {activeBooking?.peyMethod === 'pn'
+                  ? 'Esperando huella'
+                  : activeBooking?.peyMethod === 'qr'
+                    ? 'Escanea el QR CoDi®'
+                    : 'Listo para cobrar'}
               </span>
             ) : (
               <span className="rounded-full bg-[#FCE7F3] px-2.5 py-0.5 font-semibold text-[#9D174D]">
