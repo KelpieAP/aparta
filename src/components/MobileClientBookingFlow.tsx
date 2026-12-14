@@ -21,6 +21,7 @@ import type {
   ServiceItem,
   SystemConfigStatus,
 } from '../../shared/types';
+import { ReceiptModal } from './ReceiptModal';
 
 interface MobileClientBookingFlowProps {
   agenda: BusinessAgenda;
@@ -86,6 +87,7 @@ export function MobileClientBookingFlow({
   onOpenPrivacy,
 }: MobileClientBookingFlowProps) {
   const [stagedSlotId, setStagedSlotId] = useState<string | null>(null);
+  const [showPassReceipt, setShowPassReceipt] = useState(false);
 
   useEffect(() => {
     if (stagedSlotId) {
@@ -225,7 +227,7 @@ export function MobileClientBookingFlow({
               <div className="grid grid-cols-2 gap-3">
                 <button
                   type="button"
-                  onClick={() => window.print()}
+                  onClick={() => setShowPassReceipt(true)}
                   className="flex cursor-pointer items-center justify-center gap-2 rounded-2xl border border-slate-200 bg-white py-3.5 text-sm font-bold text-slate-700 hover:bg-slate-50"
                 >
                   <Printer className="h-4 w-4" />
@@ -579,6 +581,28 @@ export function MobileClientBookingFlow({
           </p>
         </div>
       </div>
+
+      {showPassReceipt && activeBooking && (
+        <ReceiptModal
+          onClose={() => setShowPassReceipt(false)}
+          accentColor="#BE185D"
+          badgeText="CITA CONFIRMADA CODI® · $0.00 COMISIÓN"
+          title={agenda.name}
+          subtitle={agenda.location}
+          folio={`Ref ${activeBooking.numRef}`}
+          rows={[
+            { label: 'Cliente', value: activeBooking.clientName, bold: true },
+            { label: 'Servicio', value: activeBooking.serviceName },
+            { label: 'Horario', value: `${activeBooking.timeLabel} hrs (${agenda.dateLabel})` },
+            { label: 'Resta en sucursal', value: `$${Math.max(0, activeBooking.fullPriceMxn - activeBooking.depositMxn).toFixed(2)} MXN` },
+            { label: 'Comisión bancaria', value: '$0.00 MXN' },
+          ]}
+          totalLabel="Anticipo pagado con CoDi®"
+          totalValue={`$${activeBooking.chargedAmountMxn.toFixed(2)} MXN`}
+          qrDataUrl={activeBooking.passQrDataUrl}
+          qrCaption="Presenta este QR al llegar a tu cita"
+        />
+      )}
     </div>
   );
 }

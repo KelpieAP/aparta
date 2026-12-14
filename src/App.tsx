@@ -28,6 +28,7 @@ import { ProjectStorySection } from './components/ProjectStorySection';
 import { LiveEngineShowcase } from './components/LiveEngineShowcase';
 import { CompactMenu } from './components/CompactMenu';
 import { RevealSection } from './components/RevealSection';
+import { ReceiptModal } from './components/ReceiptModal';
 
 interface BusinessSummary {
   id: string;
@@ -77,6 +78,7 @@ export default function App() {
 
   const [showQrModal, setShowQrModal] = useState(false);
   const [legalModal, setLegalModal] = useState<'privacy' | 'howto' | 'code' | null>(null);
+  const [showPassReceipt, setShowPassReceipt] = useState(false);
   const [toast, setToast] = useState<{ type: 'ok' | 'err'; text: string } | null>(null);
 
   const showToast = (type: 'ok' | 'err', text: string) => {
@@ -669,7 +671,7 @@ export default function App() {
                       <div className="grid grid-cols-2 gap-3 p-5">
                         <button
                           type="button"
-                          onClick={() => window.print()}
+                          onClick={() => setShowPassReceipt(true)}
                           className="flex cursor-pointer items-center justify-center gap-1.5 rounded-2xl border border-[#F3DCE4] py-3 text-xs font-bold"
                         >
                           <Printer className="h-3.5 w-3.5" /> Imprimir pase
@@ -897,6 +899,28 @@ export default function App() {
 
       {legalModal && (
         <LegalModal mode={legalModal} githubRepoUrl={config?.githubRepoUrl} onClose={() => setLegalModal(null)} />
+      )}
+
+      {showPassReceipt && agenda && activeBooking && (
+        <ReceiptModal
+          onClose={() => setShowPassReceipt(false)}
+          accentColor="#BE185D"
+          badgeText="CITA CONFIRMADA CODI® · $0.00 COMISIÓN"
+          title={agenda.name}
+          subtitle={agenda.location}
+          folio={`Ref ${activeBooking.numRef}`}
+          rows={[
+            { label: 'Cliente', value: activeBooking.clientName, bold: true },
+            { label: 'Servicio', value: activeBooking.serviceName },
+            { label: 'Horario', value: `${activeBooking.timeLabel} hrs (${agenda.dateLabel})` },
+            { label: 'Resta en sucursal', value: `$${Math.max(0, activeBooking.fullPriceMxn - activeBooking.depositMxn).toFixed(2)} MXN` },
+            { label: 'Comisión bancaria', value: '$0.00 MXN' },
+          ]}
+          totalLabel="Anticipo pagado con CoDi®"
+          totalValue={`$${activeBooking.chargedAmountMxn.toFixed(2)} MXN`}
+          qrDataUrl={activeBooking.passQrDataUrl}
+          qrCaption="Presenta este QR al llegar a tu cita"
+        />
       )}
     </div>
   );

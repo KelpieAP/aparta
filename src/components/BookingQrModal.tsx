@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Loader2, Printer, X } from 'lucide-react';
+import { printIsolatedHtml } from './ReceiptModal';
 
 interface BookingQrModalProps {
   businessId: string;
@@ -71,8 +72,19 @@ export function BookingQrModal({
         <div className="no-print mt-5">
           <button
             type="button"
-            onClick={() => window.print()}
-            className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-2xl bg-[#1D4ED8] py-2.5 text-xs font-bold text-white hover:bg-blue-800"
+            onClick={() =>
+              printIsolatedHtml(
+                `Reservas ${businessName}`,
+                `<div class="sheet" style="text-align:center;">
+                  <span class="badge">RESERVA TU CITA · ANTICIPO CODI®</span>
+                  <h1>${businessName}</h1>
+                  <p class="sub">${location}</p>
+                  ${qrDataUrl ? `<div class="qr-wrap"><img src="${qrDataUrl}" alt="QR Reservas" style="width:210px;height:210px;" /></div>` : ''}
+                  <p class="foot">Escanea para ver horarios disponibles y confirmar tu cita con anticipo CoDi® al instante.<br/>${bookingUrl}</p>
+                </div>`
+              )
+            }
+            className="flex w-full cursor-pointer items-center justify-center gap-1.5 rounded-2xl bg-[#BE185D] py-2.5 text-xs font-bold text-white hover:bg-[#9D174D]"
           >
             <Printer className="h-4 w-4" />
             Imprimir tarjetón
