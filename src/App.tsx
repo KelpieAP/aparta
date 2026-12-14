@@ -29,6 +29,7 @@ import { ClientMobilePreview } from './components/ClientMobilePreview';
 import { LegalModal } from './components/LegalModals';
 import { MobileClientBookingFlow } from './components/MobileClientBookingFlow';
 import { ProjectStorySection } from './components/ProjectStorySection';
+import { LiveEngineShowcase } from './components/LiveEngineShowcase';
 
 interface BusinessSummary {
   id: string;
@@ -1153,7 +1154,8 @@ export default function App() {
               isDemoPesoMode={isDemoPesoMode}
             />
 
-            <ProjectStorySection
+            <LiveEngineShowcase />
+        <ProjectStorySection
               githubRepoUrl={config?.githubRepoUrl}
               onOpenCodeModal={() => setLegalModal('code')}
             />
