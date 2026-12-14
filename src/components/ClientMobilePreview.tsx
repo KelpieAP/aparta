@@ -18,7 +18,11 @@ export function ClientMobilePreview({
 }: ClientMobilePreviewProps) {
   const displayService = activeBooking?.serviceName || selectedService?.name || agenda.services[0]?.name || 'Servicio';
   const displayClient = activeBooking?.clientName || clientName.trim() || 'Tu cliente';
-  const displayTime = activeBooking?.timeLabel || agenda.slots[0]?.timeLabel || '12:00';
+  const displayTime =
+    activeBooking?.timeLabel ||
+    agenda.slots.find((s) => s.status === 'available')?.timeLabel ||
+    agenda.slots[0]?.timeLabel ||
+    '11:00';
   const realDeposit = activeBooking?.depositMxn ?? selectedService?.depositMxn ?? 100;
   const displayAmount = activeBooking
     ? activeBooking.chargedAmountMxn

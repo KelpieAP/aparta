@@ -382,7 +382,13 @@ export default function App() {
           phoneNumber={phoneNumber}
           onChangePhoneNumber={setPhoneNumber}
           isDemoPesoMode={isDemoPesoMode}
-          onToggleDemoPeso={() => setIsDemoPesoMode((v) => !v)}
+          onToggleDemoPeso={() => {
+            setIsDemoPesoMode((v) => {
+              const next = !v;
+              showToast('ok', next ? 'Modo Jurado ($0.01 MXN) activado.' : 'Modo Monto Real activado.');
+              return next;
+            });
+          }}
           nowMs={nowMs}
           lockingSlotId={lockingSlotId}
           sendingPay={sendingPay}
@@ -432,7 +438,13 @@ export default function App() {
             </a>
             <CompactMenu
               isDemoPesoMode={isDemoPesoMode}
-              onToggleDemoPeso={() => setIsDemoPesoMode((v) => !v)}
+              onToggleDemoPeso={() => {
+                setIsDemoPesoMode((v) => {
+                  const next = !v;
+                  showToast('ok', next ? 'Modo Jurado ($0.01 MXN) activado.' : 'Modo Monto Real activado.');
+                  return next;
+                });
+              }}
               peyMode={config?.peyMode}
               videoUrl="https://youtu.be/R5DJz6zPb8g"
               githubRepoUrl={config?.githubRepoUrl}
@@ -632,7 +644,7 @@ export default function App() {
                                 className="mt-2 flex w-full cursor-pointer items-center justify-center gap-1 rounded-xl border border-emerald-200 bg-white py-1 text-[10px] font-semibold text-slate-600"
                               >
                                 <ShieldCheck className="h-3 w-3 text-emerald-700" />
-                                Idempotencia ({booking.idempotencyBlocked})
+                                Anti-duplicado ({booking.idempotencyBlocked})
                               </button>
                             )}
                           </div>
