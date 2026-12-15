@@ -361,7 +361,7 @@ export default function App() {
     return (
       <>
         {toast && (
-          <div className="fixed bottom-5 right-5 z-[80] pointer-events-auto max-w-sm rounded-2xl border border-[#F3DCE4] bg-white px-4 py-3 text-xs font-semibold shadow-lg">
+          <div role="status" aria-live="polite" className="fixed bottom-5 right-5 z-[80] pointer-events-auto max-w-sm rounded-2xl border border-[#F3DCE4] bg-white px-4 py-3 text-xs font-semibold shadow-lg">
             <div className="flex items-center gap-2">
               <span className={`h-2 w-2 rounded-full ${toast.type === 'ok' ? 'bg-emerald-600' : 'bg-amber-600'}`} />
               <span>{toast.text}</span>
@@ -416,7 +416,7 @@ export default function App() {
   return (
     <div className="min-h-screen bg-[#FFF8F5] text-[#2D1E22]">
       {toast && (
-        <div className="fixed bottom-5 right-5 z-[80] pointer-events-auto max-w-sm rounded-2xl border border-[#F3DCE4] bg-white px-4 py-3 text-xs font-semibold shadow-lg">
+        <div role="status" aria-live="polite" className="fixed bottom-5 right-5 z-[80] pointer-events-auto max-w-sm rounded-2xl border border-[#F3DCE4] bg-white px-4 py-3 text-xs font-semibold shadow-lg">
           <div className="flex items-center gap-2">
             <span className={`h-2 w-2 rounded-full ${toast.type === 'ok' ? 'bg-emerald-600' : 'bg-amber-600'}`} />
             <span>{toast.text}</span>
