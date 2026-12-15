@@ -4,6 +4,28 @@ Agenda y anticipos automáticos anti-plantón con **CoDi®** vía **pey** para b
 
 - **Demo en vivo:** https://aparta.onrender.com
 - **Video Demo (YouTube):** https://youtu.be/R5DJz6zPb8g
+
+<!-- HACKATON-CRITERIA-START -->
+## Guía rápida para el Jurado (5 Criterios Oficiales · Hackatón México 2026)
+
+> Cada fila enlaza al segundo exacto del video demo (`0:48`) y al archivo de código en este repositorio:
+
+| Criterio Oficial (Peso) | Segundo en Video | Qué demuestra | Evidencia en Código |
+| :--- | :---: | :--- | :--- |
+| **1. Uso de CoDi® y API de `pey` (30%)** | [`0:08` Generación QR](https://youtu.be/R5DJz6zPb8g?t=8) · [`0:17` Escaneo real](https://youtu.be/R5DJz6zPb8g?t=17) | Generación de QR CoDi® real en producción + escaneo en app bancaria | [server/peyClient.ts](server/peyClient.ts) |
+| **2. Impacto y relevancia (25%)** | [`0:00` Problema](https://youtu.be/R5DJz6zPb8g?t=0) · [`0:24` Ahorro 4.06%](https://youtu.be/R5DJz6zPb8g?t=24) | Salones, barberías y consultorios eliminan plantones cobrando anticipo CoDi® sin comisiones | [README.md](README.md) |
+| **3. Experiencia y diseño (15%)** | [`0:08` Flujo UX](https://youtu.be/R5DJz6zPb8g?t=8) | Agenda con bloqueo de horario de 5 minutos, QR/Push en 1 clic y pase digital de llegada | [src/App.tsx](src/App.tsx) |
+| **4. Ejecución técnica (15%)** | [`0:24` Webhook e Idempotencia](https://youtu.be/R5DJz6zPb8g?t=24) | Hold atómico en SQLite, webhook HMAC-SHA256, SSE en vivo y pase imprimible | [server/index.ts](server/index.ts) · [server/db.ts](server/db.ts) |
+| **5. Originalidad (15%)** | [`0:00` Propuesta](https://youtu.be/R5DJz6zPb8g?t=0) · [`0:34` Ventajas](https://youtu.be/R5DJz6zPb8g?t=34) | Bloqueo temporal automático de citas ligado a liquidación CoDi® instantánea y vista móvil del cliente | [src/App.tsx](src/App.tsx) |
+
+## Ventajas clave frente a otras propuestas
+
+- **Demo web en 1 clic (sin descargas ni APKs):** funciona directo en cualquier navegador móvil o de escritorio sin instalar apps.
+- **Código 100% abierto y auditable:** frontend + backend completos en GitHub con validación de tipos y build en producción.
+- **Uso multi-endpoint real de `pey`:** `POST /codi/qr` + `POST /codi/pn` (Push) + Standard Webhooks HMAC-SHA256.
+- **Cobros reales a `$0.01 MXN`:** modo jurado activo en producción para validar con cualquier app bancaria de México.
+<!-- HACKATON-CRITERIA-END -->
+
 > **Por qué nace:** Los negocios por cita pierden hasta 30% de sus espacios por cancelaciones de último minuto (*no-shows*), y revisar capturas de transferencia por WhatsApp es lento y fácil de falsificar. Aparta bloquea el horario por 5 minutos y confirma la cita solo cuando entra el anticipo bancario por CoDi®.
 
 ---
