@@ -42,11 +42,11 @@ export function ProjectStorySection({ githubRepoUrl, onOpenCodeModal }: ProjectS
           <div className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
             <CalendarX2 className="h-5 w-5 text-orange-600" />
             <h3 className="mt-2.5 text-sm font-bold text-slate-900">
-              Hasta 30% de inasistencias
+              Inasistencias sin aviso
             </h3>
             <p className="mt-1 text-xs leading-relaxed text-slate-600">
               Los lugares apartados por WhatsApp sin anticipo se cancelan de último minuto y dejan
-              horas muertas imposibles de revender.
+              horas muertas imposibles de revender. Si cancelas con 2 h de aviso, el anticipo se reagenda sin penalización; ante plantón, compensa al comercio.
             </p>
           </div>
 
