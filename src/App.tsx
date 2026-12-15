@@ -322,6 +322,7 @@ export default function App() {
       const data = (await res.json()) as { agenda?: BusinessAgenda };
       if (data.agenda) setAgenda(data.agenda);
       setActiveBookingId(null);
+      setClientName('');
       showToast('ok', 'Agenda reiniciada.');
     } finally {
       setResetting(false);
@@ -446,7 +447,7 @@ export default function App() {
                 });
               }}
               peyMode={config?.peyMode}
-              videoUrl="https://youtu.be/R5DJz6zPb8g"
+              videoUrl="https://youtu.be/RaPi3P9IoJ4"
               githubRepoUrl={config?.githubRepoUrl}
               onOpenQr={agenda ? () => setShowQrModal(true) : undefined}
               onReset={agenda ? () => void handleReset() : undefined}
