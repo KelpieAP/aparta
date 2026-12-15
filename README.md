@@ -1,5 +1,7 @@
 # Aparta
 
+[![CI](https://github.com/KelpieAP/aparta/actions/workflows/ci.yml/badge.svg)](https://github.com/KelpieAP/aparta/actions/workflows/ci.yml)
+
 Agenda y anticipos automáticos anti-plantón con **CoDi®** vía **pey** para barberías, estudios de belleza y canchas deportivas en México.
 
 - **Demo en vivo:** https://aparta.onrender.com
